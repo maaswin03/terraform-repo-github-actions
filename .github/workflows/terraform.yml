@@ -18,10 +18,6 @@ jobs:
         shell: bash
 
     steps:
-    
-    - name: Debug OIDC Claims
-      uses: github/actions-oidc-debugger@v1
-
     - name: Configure aws credentials
       uses: aws-actions/configure-aws-credentials@v4
       with:
