@@ -2,14 +2,18 @@
 name: Terraform CI/CD
 
 on:
-  push:
-    branches:
-      - main
-      - 'feature/**'
-
-  pull_request:
-    branches:
-      - main
+  workflow_call:
+    inputs:
+      role-to-assume:
+        description: Role to Assume
+        required: true
+        type: string
+      
+      aws-region:
+        description: Region
+        required: false
+        type: string
+        default: us-east-1
 
 permissions:
   id-token: write
@@ -32,8 +36,8 @@ jobs:
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::590852515231:role/aswin-github-role
-          aws-region: us-east-1
+          role-to-assume: ${{ inputs.role-to-assume }}
+          aws-region: ${{ inputs.aws-region }}
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
